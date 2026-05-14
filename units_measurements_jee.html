@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="slides-format" content="viewport" />
+  <title>Units and Measurements — JEE / NCERT Class 11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-bg: #f5f7fb;
+      --color-bg-deep: #e9eef8;
+      --color-surface: #ffffff;
+      --color-text: #172033;
+      --color-text-secondary: #334155;
+      --color-text-muted: #64748b;
+      --color-accent-1: #7c3aed;
+      --color-accent-2: #0ea5a4;
+      --color-accent-3: #ec4899;
+      --color-glass-bg: rgba(255,255,255,0.9);
+      --color-glass-border: rgba(23,32,51,0.08);
+      --color-vignette: rgba(23,32,51,0.05);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Manrope', sans-serif;
+    }
+  </style>
+  <style>
+    :root { --color-bg: #f5f7fb; --color-text: #172033; --glow-color-rgb: 124,58,237; --font-body: 'Manrope', sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { background: var(--color-bg); margin: 0; }
+    body { font-family: var(--font-body); color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { position: absolute; inset: 0; background: var(--color-bg); display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.95); transition: opacity 0.7s ease, transform 0.7s ease; pointer-events: none; overflow: hidden; }
+    .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+    .slide > .content { position: relative; z-index: 2; width: min(92vw, 1280px); height: min(82vh, 720px); max-width: 1280px; max-height: 720px; padding: 38px 44px; display: flex; flex-direction: column; justify-content: center; }
+    .nav-controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; z-index: 100; background: rgba(255,255,255,0.82); backdrop-filter: blur(10px); padding: 10px 22px; border-radius: 40px; border: 1px solid rgba(23,32,51,0.08); box-shadow: 0 10px 30px rgba(23,32,51,0.08); }
+    .nav-btn { width: 40px; height: 40px; border: none; background: #ede9fe; color: #7c3aed; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .slide-dots { display: flex; gap: 8px; }
+    .slide-dots .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(124,58,237,0.18); cursor: pointer; transition: background 0.3s, transform 0.3s; }
+    .slide-dots .dot.active { background: #7c3aed; transform: scale(1.25); }
+    .slide-counter { font-size: 0.8rem; color: #64748b; min-width: 46px; text-align: center; }
+    .reveal { opacity: 0; transform: translateY(20px); }
+    .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); animation: float-slow 12s ease-in-out infinite; }
+    .blob:nth-child(2) { animation: float-drift 16s ease-in-out infinite; }
+    .blob:nth-child(3) { animation: float-slow 18s ease-in-out infinite reverse; }
+    @keyframes float-slow { 0% { transform: translate(0,0) scale(1);} 25% { transform: translate(45px,-30px) scale(1.08);} 50% { transform: translate(-25px,25px) scale(0.96);} 75% { transform: translate(28px,18px) scale(1.04);} 100% { transform: translate(0,0) scale(1);} }
+    @keyframes float-drift { 0% { transform: translate(0,0) scale(1) rotate(0deg);} 33% { transform: translate(-45px,-42px) scale(1.1) rotate(3deg);} 66% { transform: translate(30px,22px) scale(0.92) rotate(-2deg);} 100% { transform: translate(0,0) scale(1) rotate(0deg);} }
+    @keyframes float { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-14px);} }
+    .slide::before { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E"); opacity:0.25; }
+    .slide::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background: radial-gradient(ellipse at center, transparent 55%, var(--color-vignette) 100%); }
+    .card { background: rgba(255,255,255,0.9); border: 1px solid rgba(23,32,51,0.08); border-radius: 24px; box-shadow: 0 16px 40px rgba(23,32,51,0.08); }
+    .formula { font-family: 'Times New Roman', serif; font-style: italic; }
+    .mini { font-size: 0.93rem; line-height: 1.45; }
+    .tiny { font-size: 0.8rem; line-height: 1.35; }
+    .bar-track { background: #ede9fe; border-radius: 999px; height: 14px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7c3aed, #0ea5a4); width: 0%; }
+    .deco-shape { position:absolute; border-radius:999px; opacity:0.11; z-index:1; pointer-events:none; }
+    .particle-canvas, .particle-canvas-ambient { position:absolute; inset:0; z-index:1; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; } }
+  </style>
+</head>
+<body>
+<div class="mouse-spotlight" style="position:fixed;inset:0;z-index:99;pointer-events:none;"></div>
+<div class="deck">
+
+  <div class="slide slide-1 active" data-slide="1">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:420px;height:420px;top:-100px;right:-60px;background:var(--color-accent-1);opacity:0.13"></div>
+      <div class="blob" style="width:300px;height:300px;bottom:-90px;left:-60px;background:var(--color-accent-2);opacity:0.11"></div>
+      <div class="blob" style="width:220px;height:220px;top:38%;left:14%;background:var(--color-accent-3);opacity:0.08"></div>
+    </div>
+    <canvas class="particle-canvas"></canvas>
+    <div class="content text-center">
+      <div class="reveal text-[88px] mb-4" style="animation:float 3s ease-in-out infinite;">📐</div>
+      <h1 class="reveal font-display text-[clamp(2.8rem,5vw,4.8rem)] leading-none tracking-tight text-slate-900">Units and Measurements</h1>
+      <p class="reveal mt-4 text-[clamp(1rem,1.5vw,1.35rem)] text-slate-600 uppercase tracking-[4px]">JEE Main / NCERT Class 11 • teaching deck</p>
+      <div class="reveal mt-8 inline-flex items-center gap-3 rounded-full bg-white/85 px-5 py-3 text-slate-700 shadow-lg border border-slate-200">
+        <span>SI Units</span><span>•</span><span>Errors</span><span>•</span><span>Significant figures</span><span>•</span><span>Dimensions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-2" data-slide="2">
+    <div class="gradient-mesh"><div class="blob" style="width:340px;height:340px;top:-80px;right:-70px;background:var(--color-accent-1);opacity:0.08"></div><div class="blob" style="width:220px;height:220px;bottom:-50px;left:-40px;background:var(--color-accent-2);opacity:0.07"></div></div>
+    <div class="content">
+      <p class="reveal uppercase tracking-[0.22em] text-sm text-slate-500 mb-4">Roadmap</p>
+      <h2 class="reveal font-display text-5xl mb-8">What students should learn</h2>
+      <div class="grid grid-cols-2 gap-5">
+        <div class="reveal card p-6"><div class="flex gap-4"><div class="w-10 h-10 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center font-bold">1</div><div><h3 class="font-semibold text-xl mb-1">Base and derived units</h3><p class="mini text-slate-600">Seven SI base units, prefixes, conversion of units, and why standard units are necessary in science.</p></div></div></div>
+        <div class="reveal card p-6"><div class="flex gap-4"><div class="w-10 h-10 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold">2</div><div><h3 class="font-semibold text-xl mb-1">Measurement instruments</h3><p class="mini text-slate-600">Least count, zero error, vernier calipers, and screw gauge reading logic.</p></div></div></div>
+        <div class="reveal card p-6"><div class="flex gap-4"><div class="w-10 h-10 rounded-full bg-pink-100 text-pink-700 flex items-center justify-center font-bold">3</div><div><h3 class="font-semibold text-xl mb-1">Errors and significant figures</h3><p class="mini text-slate-600">Absolute, relative, percentage error, propagation rules, and rounding in calculations.</p></div></div></div>
+        <div class="reveal card p-6"><div class="flex gap-4"><div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">4</div><div><h3 class="font-semibold text-xl mb-1">Dimensions and applications</h3><p class="mini text-slate-600">Dimensional formulae, checking equations, unit conversion, and relation finding in JEE questions.</p></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-3" data-slide="3">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-60px;background:var(--color-accent-1);opacity:0.08"></div><div class="blob" style="width:240px;height:240px;bottom:-60px;left:-30px;background:var(--color-accent-3);opacity:0.06"></div></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-6">SI system and base units</h2>
+      <div class="grid grid-cols-2 gap-6 items-center">
+        <div class="reveal card p-5 flex flex-col justify-center">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/de4b7996233cdfb91f78a28aaa07773caa1c916b.jpg" alt="SI base units table" class="w-full h-[300px] object-contain rounded-2xl bg-white"/>
+          <p class="tiny text-slate-500 mt-3">SI base units reference image. Source image id: [image:78]</p>
+        </div>
+        <div class="reveal card p-6">
+          <ul class="space-y-4 text-lg text-slate-700">
+            <li>The SI system uses seven base quantities: length, mass, time, electric current, temperature, amount of substance, and luminous intensity.</li>
+            <li>Examples: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), candela (cd).</li>
+            <li>Derived units are built from base units, for example force <span class="formula">= kg·m·s⁻²</span>.</li>
+            <li>Standard units make measurements reproducible across experiments and countries.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-4" data-slide="4">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-80px;background:var(--color-accent-2);opacity:0.07"></div><div class="blob" style="width:230px;height:230px;bottom:-70px;left:-30px;background:var(--color-accent-1);opacity:0.06"></div></div>
+    <div class="deco-shape" data-speed="0.03" style="width:160px;height:160px;right:8%;top:18%;background:#ddd6fe"></div>
+    <div class="deco-shape" data-speed="0.05" style="width:90px;height:90px;left:12%;bottom:16%;background:#99f6e4"></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-6">Prefixes and unit conversion</h2>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-2xl mb-4">Common SI prefixes</h3>
+          <table class="w-full text-left mini">
+            <tbody class="text-slate-700">
+              <tr class="border-t border-slate-200"><td class="py-3 font-semibold">kilo</td><td class="py-3">k</td><td class="py-3">10³</td></tr>
+              <tr class="border-t border-slate-200"><td class="py-3 font-semibold">centi</td><td class="py-3">c</td><td class="py-3">10⁻²</td></tr>
+              <tr class="border-t border-slate-200"><td class="py-3 font-semibold">milli</td><td class="py-3">m</td><td class="py-3">10⁻³</td></tr>
+              <tr class="border-t border-slate-200"><td class="py-3 font-semibold">micro</td><td class="py-3">μ</td><td class="py-3">10⁻⁶</td></tr>
+              <tr class="border-t border-slate-200"><td class="py-3 font-semibold">nano</td><td class="py-3">n</td><td class="py-3">10⁻⁹</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-2xl mb-4">Example conversion</h3>
+          <div class="space-y-4 mini text-slate-700">
+            <p><span class="formula">1 mm = 10⁻³ m</span></p>
+            <p><span class="formula">1 cm² = (10⁻² m)² = 10⁻⁴ m²</span></p>
+            <p><span class="formula">1 g cm⁻³ = 10³ kg m⁻³</span></p>
+          </div>
+          <div class="mt-5 rounded-2xl bg-violet-50 border border-violet-100 p-4 tiny text-slate-700">Rule: raise the conversion factor to the same power as the quantity. Students often miss this in area and volume conversions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-5" data-slide="5">
+    <div class="gradient-mesh"><div class="blob" style="width:330px;height:330px;top:-80px;right:-70px;background:var(--color-accent-1);opacity:0.08"></div><div class="blob" style="width:240px;height:240px;bottom:-80px;left:-40px;background:var(--color-accent-2);opacity:0.06"></div></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-7">Vernier calipers</h2>
+      <div class="grid grid-cols-[1fr_1fr] gap-6 items-center">
+        <div class="reveal card p-5 flex flex-col justify-center">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/9e8d92692ee76cb1aed0611ab2caf0b2733d677b.jpg" alt="Vernier calipers least count diagram" class="w-full h-[300px] object-contain rounded-2xl bg-white"/>
+          <p class="tiny text-slate-500 mt-3">Vernier calipers reference image. Source image id: [image:79]</p>
+        </div>
+        <div class="reveal card p-6">
+          <ul class="space-y-4 mini text-slate-700">
+            <li>Vernier calipers measure external diameter, internal diameter, and depth.</li>
+            <li>Least count = value of 1 main scale division − value of 1 vernier scale division.</li>
+            <li>Reading = main scale reading + vernier coincidence × least count.</li>
+            <li>Correct the final value for positive or negative zero error.</li>
+          </ul>
+          <div class="mt-4 rounded-2xl bg-teal-50 border border-teal-100 p-4 tiny text-slate-700">Typical school vernier least count is 0.1 mm or 0.01 cm, but always use the instrument data given in the question.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-6" data-slide="6">
+    <div class="gradient-mesh"><div class="blob" style="width:360px;height:360px;top:-90px;right:-70px;background:var(--color-accent-3);opacity:0.07"></div><div class="blob" style="width:220px;height:220px;bottom:-70px;left:-30px;background:var(--color-accent-2);opacity:0.06"></div></div>
+    <canvas class="particle-canvas-ambient"></canvas>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-6">Screw gauge and least count</h2>
+      <div class="grid grid-cols-[1fr_1fr] gap-6 items-center">
+        <div class="reveal card p-5 flex flex-col justify-center">
+          <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/971ec7979f6cdb8ca9c1f1722b982dd63243f507.jpg" alt="Screw gauge least count diagram" class="w-full h-[300px] object-contain rounded-2xl bg-white"/>
+          <p class="tiny text-slate-500 mt-3">Screw gauge reference image. Source image id: [image:80]</p>
+        </div>
+        <div class="reveal card p-6">
+          <ul class="space-y-4 mini text-slate-700">
+            <li>Least count of screw gauge = pitch / number of circular scale divisions.</li>
+            <li>Pitch is the linear distance moved by the screw in one full rotation.</li>
+            <li>Reading = main scale reading + circular scale reading × least count.</li>
+            <li>Again, zero error correction must be applied carefully.</li>
+          </ul>
+          <div class="mt-4 rounded-2xl bg-pink-50 border border-pink-100 p-4 tiny text-slate-700">Typical school micrometer least count is 0.01 mm, useful for wire diameter or thickness of thin sheets.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-7" data-slide="7">
+    <div class="gradient-mesh"><div class="blob" style="width:300px;height:300px;top:-70px;right:-60px;background:var(--color-accent-1);opacity:0.07"></div><div class="blob" style="width:240px;height:240px;bottom:-60px;left:-40px;background:var(--color-accent-2);opacity:0.06"></div></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-7">Errors in measurement</h2>
+      <div class="grid grid-cols-3 gap-5">
+        <div class="reveal card p-6"><div class="text-4xl mb-4">🎯</div><h3 class="font-semibold text-xl mb-3">Accuracy</h3><p class="mini text-slate-600">How close the measured value is to the true value.</p></div>
+        <div class="reveal card p-6"><div class="text-4xl mb-4">📎</div><h3 class="font-semibold text-xl mb-3">Precision</h3><p class="mini text-slate-600">How closely repeated measurements agree with each other.</p></div>
+        <div class="reveal card p-6"><div class="text-4xl mb-4">⚠️</div><h3 class="font-semibold text-xl mb-3">Types of error</h3><p class="mini text-slate-600">Systematic, random, and gross errors are the three broad categories.</p></div>
+      </div>
+      <div class="reveal mt-6 card p-6">
+        <div class="grid grid-cols-3 gap-6 mini text-slate-700">
+          <div><h4 class="font-semibold mb-2">Absolute error</h4><div class="formula">Δa = |aₘ − aₜ|</div></div>
+          <div><h4 class="font-semibold mb-2">Relative error</h4><div class="formula">Δa / a</div></div>
+          <div><h4 class="font-semibold mb-2">Percentage error</h4><div class="formula">(Δa / a) × 100</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-8" data-slide="8">
+    <div class="gradient-mesh"><div class="blob" style="width:330px;height:330px;top:-80px;right:-70px;background:var(--color-accent-2);opacity:0.08"></div><div class="blob" style="width:250px;height:250px;bottom:-80px;left:-40px;background:var(--color-accent-3);opacity:0.06"></div></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-6">Error propagation rules</h2>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="reveal card p-6">
+          <ul class="space-y-4 mini text-slate-700">
+            <li>For addition or subtraction, absolute errors add.</li>
+            <li><span class="formula">Δ(a ± b) = Δa + Δb</span></li>
+            <li>For multiplication or division, fractional errors add.</li>
+            <li><span class="formula">Δ(ab)/ab = Δa/a + Δb/b</span></li>
+            <li><span class="formula">Δ(a/b)/(a/b) = Δa/a + Δb/b</span></li>
+          </ul>
+        </div>
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-2xl mb-4">Power rule</h3>
+          <p class="mini text-slate-700 mb-3">If <span class="formula">Q = aⁿ</span>, then fractional error becomes:</p>
+          <div class="rounded-2xl bg-violet-50 p-4 border border-violet-100">
+            <div class="formula text-2xl">ΔQ / Q = n (Δa / a)</div>
+          </div>
+          <p class="tiny text-slate-600 mt-4">This is very common in density, area, volume and pendulum-related formula questions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-9" data-slide="9">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-80px;background:var(--color-accent-1);opacity:0.07"></div><div class="blob" style="width:230px;height:230px;bottom:-60px;left:-40px;background:var(--color-accent-2);opacity:0.06"></div></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-7">Significant figures</h2>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-2xl mb-4">Key rules</h3>
+          <ul class="space-y-4 mini text-slate-700">
+            <li>All non-zero digits are significant.</li>
+            <li>Zeros between non-zero digits are significant.</li>
+            <li>Leading zeros are not significant.</li>
+            <li>Trailing zeros after a decimal point are significant.</li>
+          </ul>
+        </div>
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-2xl mb-4">Operation rules</h3>
+          <ul class="space-y-4 mini text-slate-700">
+            <li>In multiplication or division, keep the result to the fewest significant figures among the inputs.</li>
+            <li>In addition or subtraction, keep the result to the fewest decimal places among the inputs.</li>
+          </ul>
+          <div class="mt-4 rounded-2xl bg-teal-50 border border-teal-100 p-4 tiny text-slate-700">Example: 2.1 × 3.42 = 7.182, but answer should be 7.2 because the first factor has 2 significant figures.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-10" data-slide="10">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-80px;right:-60px;background:var(--color-accent-3);opacity:0.07"></div><div class="blob" style="width:230px;height:230px;bottom:-70px;left:-40px;background:var(--color-accent-1);opacity:0.06"></div></div>
+    <div class="deco-shape" data-speed="0.04" style="width:120px;height:120px;right:9%;top:20%;background:#fbcfe8"></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-7">Dimensions and dimensional analysis</h2>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="reveal card p-6">
+          <p class="mini text-slate-700 mb-4">Every physical quantity can be written in terms of base dimensions such as <span class="formula">[M], [L], [T]</span>.</p>
+          <div class="space-y-3 mini text-slate-700">
+            <div>Velocity: <span class="formula">[LT⁻¹]</span></div>
+            <div>Acceleration: <span class="formula">[LT⁻²]</span></div>
+            <div>Force: <span class="formula">[MLT⁻²]</span></div>
+            <div>Energy: <span class="formula">[ML²T⁻²]</span></div>
+          </div>
+        </div>
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-2xl mb-4">Uses</h3>
+          <ul class="space-y-4 mini text-slate-700">
+            <li>Check whether an equation is dimensionally consistent.</li>
+            <li>Derive a relation up to a dimensionless constant.</li>
+            <li>Convert a quantity from one system of units to another.</li>
+          </ul>
+          <div class="mt-4 rounded-2xl bg-pink-50 border border-pink-100 p-4 tiny text-slate-700">Limitation: dimensional analysis cannot determine numerical constants like 2, π, or trigonometric form.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-11" data-slide="11">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-80px;background:var(--color-accent-1);opacity:0.07"></div><div class="blob" style="width:240px;height:240px;bottom:-70px;left:-40px;background:var(--color-accent-2);opacity:0.06"></div></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-7">Solved classroom examples</h2>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-2xl mb-3">Example 1: Percentage error</h3>
+          <p class="mini text-slate-700 mb-3">Measured value of a length is 5.0 cm with an absolute error of 0.1 cm.</p>
+          <div class="rounded-2xl bg-violet-50 p-4 border border-violet-100">
+            <div class="formula text-xl">Relative error = 0.1 / 5.0 = 0.02</div>
+            <div class="formula text-xl mt-2">Percentage error = 2%</div>
+          </div>
+        </div>
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-2xl mb-3">Example 2: Dimensional check</h3>
+          <p class="mini text-slate-700 mb-3">Check if <span class="formula">s = ut + 1/2 at²</span> is dimensionally correct.</p>
+          <div class="rounded-2xl bg-teal-50 p-4 border border-teal-100">
+            <div class="formula text-xl">[ut] = [LT⁻¹][T] = [L]</div>
+            <div class="formula text-xl mt-2">[at²] = [LT⁻²][T²] = [L]</div>
+          </div>
+          <p class="tiny text-slate-600 mt-3">Both terms have dimension of length, so the equation is dimensionally valid.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-12" data-slide="12">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-80px;background:var(--color-accent-2);opacity:0.07"></div><div class="blob" style="width:240px;height:240px;bottom:-70px;left:-40px;background:var(--color-accent-3);opacity:0.06"></div></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-7">High-yield JEE mistakes</h2>
+      <div class="grid grid-cols-2 gap-5">
+        <div class="reveal card p-6 border-l-4 border-violet-500"><h3 class="font-semibold text-xl mb-2">Missing powers in conversion</h3><p class="mini text-slate-600">Area and volume conversions need squared or cubed factors, not simple linear factors.</p></div>
+        <div class="reveal card p-6 border-l-4 border-teal-500"><h3 class="font-semibold text-xl mb-2">Wrong zero error sign</h3><p class="mini text-slate-600">Students often add instead of subtracting the correction, or reverse the sign convention.</p></div>
+        <div class="reveal card p-6 border-l-4 border-pink-500"><h3 class="font-semibold text-xl mb-2">Rounding too early</h3><p class="mini text-slate-600">Keep full value during intermediate steps and round only in the final answer.</p></div>
+        <div class="reveal card p-6 border-l-4 border-indigo-500"><h3 class="font-semibold text-xl mb-2">Dimensions vs units confusion</h3><p class="mini text-slate-600">Dimensions show powers of base quantities; units are their standard names and sizes.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-13" data-slide="13">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-80px;right:-70px;background:var(--color-accent-1);opacity:0.08"></div><div class="blob" style="width:240px;height:240px;bottom:-70px;left:-40px;background:var(--color-accent-2);opacity:0.07"></div></div>
+    <canvas class="particle-canvas"></canvas>
+    <div class="content text-center">
+      <div class="reveal text-[84px] mb-4" style="animation:float 3s ease-in-out infinite;">🧪</div>
+      <h2 class="reveal font-display text-[clamp(2.8rem,5vw,4.6rem)] tracking-tight">Units and Measurements</h2>
+      <p class="reveal mt-3 text-xl text-slate-600">Teach instrument reading carefully, then reinforce with error-analysis and dimensional questions.</p>
+      <div class="reveal mt-8 inline-flex items-center gap-3 rounded-full bg-white/85 px-5 py-3 text-slate-700 shadow-lg border border-slate-200">
+        <span>NCERT aligned</span><span>•</span><span>JEE focused</span><span>•</span><span>Reference-backed visuals</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide slide-14" data-slide="14">
+    <div class="gradient-mesh"><div class="blob" style="width:340px;height:340px;top:-80px;right:-60px;background:var(--color-accent-1);opacity:0.08"></div><div class="blob" style="width:260px;height:260px;bottom:-80px;left:-40px;background:var(--color-accent-2);opacity:0.07"></div></div>
+    <div class="content">
+      <h2 class="reveal font-display text-5xl mb-6">References and image sources</h2>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-xl mb-3">Syllabus and text references</h3>
+          <ul class="mini text-slate-700 space-y-3">
+            <li>NCERT Physics Class 11 chapter on Units and Measurements.</li>
+            <li>JEE Main Physics syllabus items covering units, dimensions, errors and measurements.</li>
+          </ul>
+        </div>
+        <div class="reveal card p-6">
+          <h3 class="font-semibold text-xl mb-3">Website image references</h3>
+          <ul class="tiny text-slate-700 space-y-3">
+            <li>SI base units table — [image:78]</li>
+            <li>Vernier calipers least count diagram — [image:79]</li>
+            <li>Screw gauge least count diagram — [image:80]</li>
+          </ul>
+        </div>
+      </div>
+      <div class="reveal mt-6 card p-6 tiny text-slate-600">This deck uses a new purple-teal theme distinct from the previous topics, keeps the same symmetric slide layout, and uses only external reference figures rather than AI-generated diagrams.</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-controls" aria-label="Slide navigation">
+  <button class="nav-btn" onclick="changeSlide(-1)" aria-label="Previous slide">&#8249;</button>
+  <div class="slide-dots" id="dots"></div>
+  <button class="nav-btn" onclick="changeSlide(1)" aria-label="Next slide">&#8250;</button>
+  <span class="slide-counter" id="counter">1 / 14</span>
+</div>
+
+<script>
+let current = 1;
+const total = document.querySelectorAll('.slide').length;
+const dotsContainer = document.getElementById('dots');
+const counter = document.getElementById('counter');
+for (let i = 1; i <= total; i++) { const dot = document.createElement('div'); dot.className = 'dot' + (i === 1 ? ' active' : ''); dot.onclick = () => goToSlide(i); dotsContainer.appendChild(dot); }
+function goToSlide(n) { const prev = document.querySelector('.slide.active'); const next = document.querySelector(`.slide[data-slide="${n}"]`); if (prev) prev.classList.remove('active'); if (next) { next.classList.add('active'); animateSlide(next); } current = n; updateNav(); }
+function changeSlide(dir) { let next = current + dir; if (next < 1) next = total; if (next > total) next = 1; goToSlide(next); }
+function updateNav() { document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i + 1 === current)); counter.textContent = current + ' / ' + total; }
+document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); } });
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+document.addEventListener('touchend', (e) => { const diff = touchStartX - e.changedTouches[0].clientX; if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1); });
+function animateSlide(slide) {
+  slide.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transition = 'none'; el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.offsetHeight;
+    const delay = i * 0.08;
+    el.style.transition = `opacity 0.35s ease ${delay}s, transform 0.35s ease ${delay}s`;
+    el.style.opacity = '1'; el.style.transform = 'translateY(0px)';
+  });
+  animateSlideEffects(slide);
+}
+function animateSlideEffects(slide) {
+  slide.querySelectorAll('.bar-fill:not(.fill-init)').forEach((bar, i) => {
+    bar.classList.add('fill-init');
+    bar.style.width = '0%';
+    bar.style.transition = `width 0.6s ease ${i * 0.08}s`;
+    bar.offsetHeight;
+    bar.style.width = bar.dataset.width + '%';
+  });
+}
+document.addEventListener('mousemove', (e) => {
+  const spotlight = document.querySelector('.mouse-spotlight');
+  if (spotlight) spotlight.style.background = `radial-gradient(560px circle at ${e.clientX}px ${e.clientY}px, rgba(124,58,237,0.06), transparent 40%)`;
+});
+(function() {
+  let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+  const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+  document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+  (function tick() {
+    const ox = (mouseX - cx) / cx, oy = (mouseY - cy) / cy;
+    document.querySelectorAll('.deco-shape').forEach(shape => {
+      const speed = parseFloat(shape.dataset.speed) || 0.03;
+      shape.style.transform = `translate(${ox * speed * 100}px, ${oy * speed * 100}px)`;
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+window.initParticles = function(canvas, options) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+  const interactive = options.interactive !== false;
+  const count = options.count || (interactive ? 36 : 14);
+  let mx = -1000, my = -1000;
+  const particles = Array.from({ length: count }, () => ({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx:(Math.random()-0.5)*0.3, vy:(Math.random()-0.5)*0.3, size:Math.random()*2.2+0.8, alpha:Math.random()*0.22+0.08 }));
+  if (interactive) {
+    canvas.addEventListener('mousemove', (e) => { const rect = canvas.getBoundingClientRect(); mx = e.clientX - rect.left; my = e.clientY - rect.top; });
+    canvas.addEventListener('mouseleave', () => { mx = -1000; my = -1000; });
+  }
+  (function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      if (interactive) {
+        const dx = p.x - mx, dy = p.y - my, dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 120 && dist > 0) { const force = (120 - dist)/120 * 1.5; p.vx += (dx/dist) * force * 0.08; p.vy += (dy/dist) * force * 0.08; }
+      }
+      p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fillStyle = `rgba(124,58,237,${p.alpha})`; ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  })();
+};
+document.querySelectorAll('.particle-canvas').forEach(c => window.initParticles(c, { interactive:true, count:36 }));
+document.querySelectorAll('.particle-canvas-ambient').forEach(c => window.initParticles(c, { interactive:false, count:14 }));
+try { animateSlide(document.querySelector('.slide.active')); } catch(e) {}
+</script>
+</body>
+</html>
